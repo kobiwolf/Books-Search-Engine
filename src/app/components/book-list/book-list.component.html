@@ -1,30 +1,26 @@
-<div>
-  <div class="results-grid-container">
-    @for (book of books() ; track book.id) {
-    <mat-card class="book-card" (click)="openDialog(book)">
-      <div class="book-media-area">
-        <img
-          class="book-thumbnail"
-          [src]="
-            book.volumeInfo.imageLinks?.thumbnail || 'assets/placeholder.png'
-          "
-          alt="{{ book.volumeInfo.title }}"
-        />
-      </div>
-      <mat-card-content class="book-content">
-        <h3 class="book-title">{{ book.volumeInfo.title }}</h3>
-        <p class="book-authors">{{ book.volumeInfo.authors?.join(", ") }}</p>
-        @if(book.volumeInfo.publishedDate &&
-        book.volumeInfo.publishedDate.length>=4){
-        <p class="book-extra">
-          {{ book.volumeInfo.publishedDate | date : "dd/MM/yyyy" }}
-        </p>
-        }
-      </mat-card-content>
-      <div class="wishlist-indicator">
-        <mat-icon>bookmark_border</mat-icon>
-      </div>
-    </mat-card>
-    }
-  </div>
+<div class="results-grid-container">
+  @for (book of books(); track book.id) { 
+   @let info=book.volumeInfo;
+  <mat-card class="book-card" (click)="openDialog(book)">
+    <div class="book-media-area">
+      <img
+        class="book-thumbnail"
+        [src]="info.imageLinks?.thumbnail || 'assets/placeholder.png'"
+        alt="{{ info.title }}"
+      />
+    </div>
+    <mat-card-content class="book-content">
+      <h3 class="book-title">{{ info.title }}</h3>
+      <p class="book-authors">{{ info.authors?.join(", ") }}</p>
+      @if(info.publishedDate && info.publishedDate.length>=4){
+      <p class="book-extra">
+        {{ info.publishedDate }}
+      </p>
+      }
+    </mat-card-content>
+    <div class="wishlist-indicator">
+      <mat-icon>bookmark_border</mat-icon>
+    </div>
+  </mat-card>
+  }
 </div>
