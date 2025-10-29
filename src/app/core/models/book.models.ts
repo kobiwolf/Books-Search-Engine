@@ -28,3 +28,8 @@ export interface BooksApiResponse {
   totalItems: number;
   items?: Book[];
 }
+
+export interface BookApiRequest {
+  searchInput: string;
+  startIndex: number;
+}

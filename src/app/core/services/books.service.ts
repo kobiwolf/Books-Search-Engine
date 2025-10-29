@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
 import { environment } from '../../env';
-import { BooksApiResponse } from '../models/book.models';
+import { BookApiRequest, BooksApiResponse } from '../models/book.models';
 import {
   catchError,
   debounceTime,
@@ -24,17 +24,20 @@ export class BooksService {
   inputValue$ = toObservable(this.inputValueSignal).pipe(
     debounceTime(300),
     startWith(this.inputValueSignal())
-  ); // pass to obserbale for debaunce
+  ); // pass to observable for debaunce
 
   // updates when ever a new input is typed:)
   private searchResults$: Observable<BooksApiResponse> = this.inputValue$.pipe(
-    switchMap((query: string) =>
-      this.getBooks(query, 1).pipe(
-        catchError(() => {
-          return of({ totalItems: 0, kind: '' } as BooksApiResponse);
-        })
-      )
-    )
+    switchMap((query: string) => {
+      const apiRequest: BookApiRequest = {
+        searchInput: query,
+        startIndex: 1,
+      };
+
+      return this.featchBooksFromApi(apiRequest).pipe(
+        catchError(() => of({ totalItems: 0, kind: '' } as BooksApiResponse))
+      );
+    })
   );
 
   //signal for search result
@@ -42,18 +45,14 @@ export class BooksService {
 
   //takes only the items for the UI
   books = computed(() => {
-    console.log();
-     this.searchResultsSignal()
+    this.searchResultsSignal();
     return this.searchResultsSignal()?.items;
   });
 
-  getBooks(
-    searchInput: string,
-    startIndex: number
-  ): Observable<BooksApiResponse> {
-    if (searchInput.length >= 1) {
+  featchBooksFromApi(request: BookApiRequest): Observable<BooksApiResponse> {
+    if (request.searchInput.length >= 1) {
       return this.http.get<BooksApiResponse>(
-        `${this.BASE_URL}/volumes?q=${searchInput}&startIndex=${startIndex}&maxResults=20&key=${this.API_KEY}`
+        `${this.BASE_URL}/volumes?q=${request.searchInput}&startIndex=${request.startIndex}&maxResults=20&key=${this.API_KEY}`
       );
     } else return of({ totalItems: 0, kind: '' } as BooksApiResponse);
   }
