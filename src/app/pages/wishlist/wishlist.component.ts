@@ -1,17 +1,9 @@
-import {
-  Component,
-  computed,
-  effect,
-  inject,
-  OnInit,
-  signal,
-} from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
-import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
-import { NgOptimizedImage } from '@angular/common';
-import { Book, BookVolumeInfo } from '../../core/models/book.models';
+import { MatPaginatorModule } from '@angular/material/paginator';
+import { BookVolumeInfo } from '../../core/models/book.models';
 import { WishlistService } from '../../core/services/wishlist.service';
 
 @Component({
@@ -20,7 +12,7 @@ import { WishlistService } from '../../core/services/wishlist.service';
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.css',
 })
-export class WishlistComponent{
+export class WishlistComponent {
   private wishlistService = inject(WishlistService);
 
   wishlist = this.wishlistService.wishlist;

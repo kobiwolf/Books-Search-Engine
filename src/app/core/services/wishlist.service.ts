@@ -11,15 +11,11 @@ export class WishlistService {
       return WishlistActionResult.Exist;
     } else {
       this.wishlist.update((curr) => [...curr, book]);
-      console.log("wishlist: ",this.wishlist());
-      
       return WishlistActionResult.Added;
     }
   }
 
   isBookExist(bookId: string): boolean {
-    console.log("id: ", bookId);
-    
     return this.wishlist().some((b) => b.id === bookId);
   }
 

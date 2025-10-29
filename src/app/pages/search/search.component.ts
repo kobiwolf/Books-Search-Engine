@@ -46,20 +46,10 @@ export class SearchComponent implements OnInit {
     nonNullable: true,
   });
 
-  // books = this.booksService.books;
 
   ngOnInit(): void {
     this.searchControl.valueChanges
       .pipe(startWith(this.searchControl.value))
       .subscribe((value) => this.booksService.inputValueSignal.set(value));
   }
-
-  // openDialog(book: Book) {
-  //   const bookId = book.id;
-  //   this.dialog.open(BookDialogComponent, {
-  //     data: {
-  //       book: { ...book.volumeInfo, id: bookId },
-  //     },
-  //   });
-  // }
 }
