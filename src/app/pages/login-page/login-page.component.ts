@@ -29,13 +29,13 @@ export class LoginPageComponent {
   });
 
   onSubmit(): void {
+    const username = this.form.value.username;
     
-    if (this.form.valid) {
-      this.userService.username.set(this.form.value.username as string);
+    if (this.form.valid && username) {
+      this.userService.username.set(username);
       this.router.navigate(['/search']);
-
     } else {
-      return; // not sure
+      return; 
     }
   }
 }
