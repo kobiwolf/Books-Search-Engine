@@ -1,0 +1,21 @@
+<header class="header">
+  <h2>H! {{ username() }}, Let's search !!</h2>
+</header>
+
+<div class="search-bar">
+  <mat-form-field appearance="outline" color="accent" class="search-field">
+    <mat-label>Search for books</mat-label>
+    <input
+      matInput
+      type="text"
+      placeholder="Type to search"
+      [formControl]="searchControl"
+      aria-label="Book search input"
+    />
+    <button mat-icon-button matSuffix aria-label="Search">
+      <mat-icon>search</mat-icon>
+    </button>
+  </mat-form-field>
+
+  <app-book-list></app-book-list>
+</div>

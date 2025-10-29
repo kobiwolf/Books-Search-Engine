@@ -1,0 +1,25 @@
+<header class="header">
+  <h2>My Wishlist</h2>
+</header>
+
+@if (wishlist().length > 0){ @for ( book of wishlist();track book.id){
+<div class="wishlist-list">
+  <mat-card class="wishlist-card">
+    <img
+      mat-card-image
+      [src]="book.imageLinks?.thumbnail"
+      width="150"
+      height="220"
+      alt="{{ book.title }}"
+    />
+    <mat-card-content class="book-info">
+      <h3>{{ book.title }}</h3>
+    </mat-card-content>
+    <mat-card-actions>
+      <button mat-button color="warn" (click)="removeBook(book)">Remove</button>
+    </mat-card-actions>
+  </mat-card>
+</div>
+} }@else {
+<p>Wishlist is Empty</p>
+}
