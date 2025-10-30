@@ -1,17 +1,18 @@
 import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatIcon } from '@angular/material/icon';
-import { Book, BookVolumeInfo } from '../../core/models/book.models';
+import { BookVolumeInfo } from '../../core/models/book.models';
 import { MatDialog } from '@angular/material/dialog';
 import { BookDialogComponent } from '../../dialogs/book-dialog/book-dialog.component';
 import { Router } from '@angular/router';
 import { WishlistService } from '../../core/services/wishlist.service';
 import { BOOK_REMOVED } from '../../pages/wishlist/wishlist-result.enum';
 import { MatSnackBar } from '@angular/material/snack-bar';
+import { NgOptimizedImage } from "@angular/common";
 
 @Component({
   selector: 'app-book-card',
-  imports: [MatCardModule, MatIcon],
+  imports: [MatCardModule, MatIcon, NgOptimizedImage],
   templateUrl: './book-card.component.html',
   styleUrl: './book-card.component.css',
 })

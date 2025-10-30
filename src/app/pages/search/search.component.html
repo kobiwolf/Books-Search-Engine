@@ -1,5 +1,5 @@
 <header class="header">
-  <h2>H! {{ username() }}, Let's search !!</h2>
+  <h2>Hi {{ username() }}! Let's search for your next book 📚</h2>
 </header>
 
 <div class="search-bar">
@@ -8,7 +8,7 @@
     <input
       matInput
       type="text"
-      placeholder="Type to search"
+      placeholder="Type title, author, or keyword"
       [formControl]="searchControl"
       aria-label="Book search input"
     />

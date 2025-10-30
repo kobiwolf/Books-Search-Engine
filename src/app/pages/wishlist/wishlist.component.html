@@ -3,11 +3,14 @@
 </header>
 
 @if (wishlist().length > 0){
-  
-   @for ( book of wishlist();track book.id){
-    <div class="wishlist-list">
-      <app-book-card [book]="book" [id]="book.id"></app-book-card>
-    </div>
-} }@else {
+<div class="results-grid-container">
+  @for (book of wishlist(); track book.id){
+  <div class="wishlist-list">
+    <app-book-card [book]="book" [id]="book.id"></app-book-card>
+  </div>
+  }
+</div>
+
+}@else {
 <p>Wishlist is Empty</p>
 }
