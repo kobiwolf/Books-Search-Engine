@@ -4,12 +4,10 @@ import { CommonModule } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatListModule } from '@angular/material/list';
-import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import {  MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { BooksService } from '../../core/services/books.service';
-import { BookDialogComponent } from '../../dialogs/book-dialog/book-dialog.component';
-import { Book } from '../../core/models/book.models';
 import { startWith } from 'rxjs';
 import { MatCardModule } from '@angular/material/card';
 import { MatGridListModule } from '@angular/material/grid-list';
@@ -38,7 +36,6 @@ import { BookListComponent } from "../../components/book-list/book-list.componen
 export class SearchComponent implements OnInit {
   private userService = inject(UserService);
   private booksService = inject(BooksService);
-  private dialog = inject(MatDialog);
 
   username = this.userService.username;
   searchControl = new FormControl('', {

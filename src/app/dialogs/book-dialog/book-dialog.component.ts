@@ -46,7 +46,7 @@ export class BookDialogComponent implements OnInit {
   }
 
   addBookToWishlist() {
-    const actionResult = this.wishlistService.add(this.data.book);
+    const actionResult = this.wishlistService.addBookToWishlist(this.data.book);
 
     const message =
       actionResult === WishlistActionResult.Added ? BOOK_ADDED : BOOK_EXIST;

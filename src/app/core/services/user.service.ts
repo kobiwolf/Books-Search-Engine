@@ -5,8 +5,4 @@ import { Injectable, signal } from '@angular/core';
 })
 export class UserService {
   username = signal<string>('');
-
-  // setUsername(name: string): void {
-  //   this.username.set(name);
-  // }
 }
