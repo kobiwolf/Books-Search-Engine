@@ -36,18 +36,22 @@
         <mat-card-content class="book-synopsis-content">
           <h3 class="synopsis-heading">Description</h3>
           <p class="description-text">
-            {{ bookData.description }}
+            {{ descriptionToShow() }}
+            @if(isShowMore()){
+            <button class="text-button" (click)="toggleDescription()">
+              {{ showFull() ? " less" : "..." }}</button
+            >}
           </p>
         </mat-card-content>
       </div>
     </div>
-
+    @if (!isWishlist()) {
     <mat-card-actions class="card-actions-footer" align="end">
       <button mat-raised-button color="accent" (click)="addBookToWishlist()">
         <mat-icon>favorite_border</mat-icon>
         Add To My Wishlist!
       </button>
-      <button mat-button (click)="close()">Close</button>
     </mat-card-actions>
+    }
   </mat-card>
 </mat-dialog-content>
