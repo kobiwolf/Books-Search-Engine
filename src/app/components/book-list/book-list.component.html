@@ -1,6 +1,5 @@
 <div class="results-grid-container">
-  @for (book of books(); track book.id) { 
-   @let info=book.volumeInfo;
+  @for (book of books(); track book.id) { @let info=book.volumeInfo;
   <mat-card class="book-card" (click)="openDialog(book)">
     <div class="book-media-area">
       <img
@@ -23,4 +22,14 @@
     </div>
   </mat-card>
   }
+  <mat-paginator
+    [length]="totalBooks()"
+    [pageSize]="booksService.pageSize()"
+    [pageIndex]="booksService.pageIndex() - 1"
+    [pageSizeOptions]="pageSizeOptions"
+    (page)="onChangePage($event)"
+    aria-label="Select page"
+    [hidden]="totalBooks()=== 0"
+  >
+  </mat-paginator>
 </div>
