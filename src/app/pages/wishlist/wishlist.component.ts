@@ -7,26 +7,22 @@ import { MatSnackBar } from '@angular/material/snack-bar';
 import { BookVolumeInfo } from '../../core/models/book.models';
 import { WishlistService } from '../../core/services/wishlist.service';
 import { BOOK_REMOVED } from './wishlist-result.enum';
+import { UserService } from '../../core/services/user.service';
+import { BookCardComponent } from "../../components/book-card/book-card.component";
 
 @Component({
   selector: 'app-wishlist',
-  imports: [CommonModule, MatButtonModule, MatCardModule, MatPaginatorModule],
+  imports: [CommonModule, MatButtonModule, MatCardModule, MatPaginatorModule, BookCardComponent],
   templateUrl: './wishlist.component.html',
   styleUrl: './wishlist.component.css',
 })
 export class WishlistComponent {
+  private usertService = inject(UserService);
+  username = this.usertService.username;
   private wishlistService = inject(WishlistService);
-  private readonly _snackBar = inject(MatSnackBar);
-
   wishlist = this.wishlistService.wishlist;
-  defaultThumbnail = 'default-book.png';
 
-  openSnackBar(message: string) {
-    this._snackBar.open(message, '', { duration: 3000 });
-  }
+ 
 
-  removeBook(book: BookVolumeInfo) {
-    this.wishlistService.removeBookFromWishlist(book);
-    this.openSnackBar(BOOK_REMOVED);
-  }
+
 }

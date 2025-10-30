@@ -1,0 +1,27 @@
+<mat-card class="book-card" (click)="openDialog()">
+  <div class="book-media-area">
+    <img
+      class="book-thumbnail"
+      [src]="book().imageLinks?.thumbnail || 'assets/placeholder.png'"
+      alt="{{ book().title }}"
+    />
+  </div>
+  <mat-card-content class="book-content">
+    <h3 class="book-title">{{ book().title }}</h3>
+    <p class="book-authors">{{ book().authors?.join(", ") }}</p>
+    @if(book().publishedDate && book().publishedDate?.length){
+    <p class="book-extra">
+      {{ book().publishedDate }}
+    </p>
+    }
+  </mat-card-content>
+  @if(isWishlist()){
+  <mat-card-actions>
+    <button mat-button color="warn" (click)="removeBook() ; $event.stopPropagation()">Remove</button>
+  </mat-card-actions>
+  } @else{
+  <div class="wishlist-indicator">
+    <mat-icon>bookmark_border</mat-icon>
+  </div>
+  }
+</mat-card>

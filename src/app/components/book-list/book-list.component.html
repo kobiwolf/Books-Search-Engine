@@ -1,35 +1,6 @@
 <div class="results-grid-container">
-  @for (book of books(); track book.id) { @let info=book.volumeInfo;
-  <mat-card class="book-card" (click)="openDialog(book)">
-    <div class="book-media-area">
-      <img
-        class="book-thumbnail"
-        [src]="info.imageLinks?.thumbnail || 'assets/placeholder.png'"
-        alt="{{ info.title }}"
-      />
-    </div>
-    <mat-card-content class="book-content">
-      <h3 class="book-title">{{ info.title }}</h3>
-      <p class="book-authors">{{ info.authors?.join(", ") }}</p>
-      @if(info.publishedDate && info.publishedDate.length>=4){
-      <p class="book-extra">
-        {{ info.publishedDate }}
-      </p>
-      }
-    </mat-card-content>
-    <div class="wishlist-indicator">
-      <mat-icon>bookmark_border</mat-icon>
-    </div>
-  </mat-card>
+  @for (book of books(); track book.id) {
+  <app-book-card [book]="book.volumeInfo" [id]="book.id"></app-book-card>
   }
-  <mat-paginator
-    [length]="totalBooks()"
-    [pageSize]="booksService.pageSize()"
-    [pageIndex]="booksService.pageIndex() - 1"
-    [pageSizeOptions]="pageSizeOptions"
-    (page)="onChangePage($event)"
-    aria-label="Select page"
-    [hidden]="totalBooks()=== 0"
-  >
-  </mat-paginator>
+  <app-paginator [total]="totalBooks()"></app-paginator>
 </div>
