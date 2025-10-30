@@ -12,11 +12,11 @@
     <h3 class="book-title">{{ book().title }}</h3>
 
     @if (book().authors?.length) {
-      <p class="book-authors">{{ book().authors?.join(', ') }}</p>
+      <p class="book-authors">By {{ book().authors?.[0] || 'Unknown Author' }}</p>
     }
 
-    @if (book().publishedDate && book().publishedDate?.length) {
-      <p class="book-extra">{{ book().publishedDate }}</p>
+    @if (book().publishedDate && book().publishedDate?.length ) {
+      <p class="book-extra">Year {{ book().publishedDate?.slice(0, 4) || 'Unknown' }}</p>
     }
   </mat-card-content>
 

@@ -8,11 +8,10 @@ import { Router } from '@angular/router';
 import { WishlistService } from '../../core/services/wishlist.service';
 import { BOOK_REMOVED } from '../../pages/wishlist/wishlist-result.enum';
 import { MatSnackBar } from '@angular/material/snack-bar';
-import { NgOptimizedImage } from "@angular/common";
 
 @Component({
   selector: 'app-book-card',
-  imports: [MatCardModule, MatIcon, NgOptimizedImage],
+  imports: [MatCardModule, MatIcon],
   templateUrl: './book-card.component.html',
   styleUrl: './book-card.component.css',
 })
