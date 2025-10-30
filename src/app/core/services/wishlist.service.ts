@@ -6,8 +6,8 @@ import { WishlistActionResult } from '../../pages/wishlist/wishlist-result.enum'
 export class WishlistService {
   wishlist = signal<BookVolumeInfo[]>([]);
 
-  add(book: BookVolumeInfo) {
-    if (this.isBookExist(book.id)) {
+  addBookToWishlist(book: BookVolumeInfo) {
+    if (this.isBookExistInWishlist(book.id)) {
       return WishlistActionResult.Exist;
     } else {
       this.wishlist.update((curr) => [...curr, book]);
@@ -15,11 +15,11 @@ export class WishlistService {
     }
   }
 
-  isBookExist(bookId: string): boolean {
+  private isBookExistInWishlist(bookId: string): boolean {
     return this.wishlist().some((b) => b.id === bookId);
   }
 
-  remove(book: BookVolumeInfo) {
-    this.wishlist.update((wishlist) => wishlist.filter((b) => b.id != book.id));
+  removeBookFromWishlist(book: BookVolumeInfo) {
+    this.wishlist.update((wishlist) => wishlist.filter((b) => b.id != book.id));   
   }
 }
