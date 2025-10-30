@@ -22,7 +22,7 @@ export class BooksService {
   private API_KEY = environment.googleBooksApiKey;
 
   pageIndex = signal<number>(1);
-  pageSize = signal<number>(5);
+  pageSize = signal<number>(10);
   inputValueSignal = signal<string>('');
 
   // to observables for debounce

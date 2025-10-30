@@ -47,6 +47,10 @@ export class SearchComponent implements OnInit {
   ngOnInit(): void {
     this.searchControl.valueChanges
       .pipe(startWith(this.searchControl.value))
-      .subscribe((value) => this.booksService.inputValueSignal.set(value));
+      .subscribe((value) => {
+        this.booksService.pageIndex.set(1);
+        this.booksService.pageSize.set(10);
+
+        this.booksService.inputValueSignal.set(value)});
   }
 }
