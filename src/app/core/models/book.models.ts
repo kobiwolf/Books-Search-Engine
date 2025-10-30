@@ -32,4 +32,5 @@ export interface BooksApiResponse {
 export interface BookApiRequest {
   searchInput: string;
   startIndex: number;
+  maxResult: number;
 }
