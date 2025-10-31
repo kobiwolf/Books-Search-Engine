@@ -3,7 +3,6 @@
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
   gap: 1.5rem;
   padding: 1.5rem;
-  max-width: 1300px;
   margin: 0 auto;
   justify-items: center;
 }
@@ -15,38 +14,9 @@
   display: flex;
 }
 
-/* Paginator styling */
 .paginator-wrapper {
   grid-column: 1 / -1;
   display: flex;
   justify-content: center;
   margin-top: 1.5rem;
-}
-
-/* Responsive adjustments */
-@media (max-width: 1024px) {
-  .results-grid-container {
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 1.25rem;
-    padding: 1rem;
-  }
-}
-
-@media (max-width: 768px) {
-  .results-grid-container {
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 1rem;
-  }
-
-  .paginator-wrapper {
-    margin-top: 1rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .results-grid-container {
-    grid-template-columns: 1fr 1fr;
-    gap: 0.75rem;
-    padding: 0.5rem;
-  }
 }

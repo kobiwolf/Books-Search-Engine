@@ -4,6 +4,7 @@
   font-size: 1.6rem;
   color: #6b3fa0;
   font-weight: 600;
+  width: 90%;
 }
 
 .search-bar {
@@ -12,7 +13,6 @@
   align-items: center;
   margin: 1rem auto 2rem;
   width: 90%;
-  max-width: 700px;
 }
 
 .search-field {
@@ -20,13 +20,3 @@
   font-size: 1.1rem;
 }
 
-
-@media (max-width: 600px) {
-  .header {
-    font-size: 1.3rem;
-  }
-
-  .search-field {
-    font-size: 1rem;
-  }
-}
