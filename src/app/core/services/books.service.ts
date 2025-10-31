@@ -21,10 +21,12 @@ export class BooksService {
   private BASE_URL = environment.googleBooksApi;
   private API_KEY = environment.googleBooksApiKey;
 
+  // All of those signals should be inside the used component not is the service - and in each change of them - a new request is made
   pageIndex = signal<number>(1);
   pageSize = signal<number>(10);
   inputValueSignal = signal<string>('');
 
+  // Suggested: dont convert signals and use computed
   // to observables for debounce
   inputValue$ = toObservable(this.inputValueSignal);
   pageIndex$ = toObservable(this.pageIndex);
@@ -53,6 +55,7 @@ export class BooksService {
         };
 
         return this.featchBooksFromApi(apiRequest).pipe(
+          // Consider how to show in the UI if an error happens
           catchError(() => of({ totalItems: 0, kind: '' } as BooksApiResponse))
         );
       })
@@ -67,6 +70,7 @@ export class BooksService {
     return this.searchResultsSignal()?.items;
   });
 
+  // typo in name
   featchBooksFromApi(req: BookApiRequest): Observable<BooksApiResponse> {
     if (req.searchInput.length >= 1) {
       return this.http.get<BooksApiResponse>(

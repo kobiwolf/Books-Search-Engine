@@ -16,6 +16,7 @@ export class PaginatorComponent {
 
   onChangePage(event: PageEvent) {
     this.booksService.pageSize.set(event.pageSize);
+    // What happpens if a use change page backwards?
     this.booksService.pageIndex.set(event.pageIndex + 1);
   }
 }

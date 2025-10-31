@@ -31,13 +31,13 @@ import {
   styleUrl: './book-dialog.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-
 export class BookDialogComponent implements OnInit {
   private route = inject(Router);
   private readonly wishlistService = inject(WishlistService);
-  private readonly _snackBar = inject(MatSnackBar);
+  private readonly _snackBar = inject(MatSnackBar); // if use _ prefix consider using it everywhere
   private readonly dialogRef = inject(MatDialogRef<BookDialogComponent>);
   data: { book: BookVolumeInfo } = inject(MAT_DIALOG_DATA);
+  //  not sure why not use data.book directly
   bookData!: BookVolumeInfo;
   showFull = signal(false);
   isWishlist = signal<boolean>(false);
@@ -64,6 +64,7 @@ export class BookDialogComponent implements OnInit {
     this.showFull.update((v) => !v);
   }
 
+  //  consider moving to a utility service if used in multiple places
   openSnackBar(message: string) {
     this._snackBar.open(message, '', { duration: 3000 });
   }

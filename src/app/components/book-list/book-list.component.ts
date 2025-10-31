@@ -19,9 +19,10 @@ import { BookCardComponent } from '../book-card/book-card.component';
 })
 export class BookListComponent {
   public booksService = inject(BooksService);
-  @ViewChild(MatPaginator) paginator!: MatPaginator;
+  @ViewChild(MatPaginator) paginator: MatPaginator;
   books = this.booksService.books;
-  isShowPaginator = signal(false);
+  isShowPaginator = signal(false); // change to computed from totalBooks
+
   readonly totalBooks = computed(
     () => this.booksService.searchResultsSignal()?.totalItems ?? 0
   );

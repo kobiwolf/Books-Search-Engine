@@ -1,15 +1,12 @@
 <div class="results-grid-container">
   @for (book of books(); track book.id) {
-    <app-book-card 
-      class="grid-item"
-      [book]="book.volumeInfo" 
-      [id]="book.id">
-    </app-book-card>
+  <app-book-card class="grid-item" [book]="book.volumeInfo" [id]="book.id">
+  </app-book-card>
   }
-
+  <!-- Use  books()?.length here - feels simpler -->
   @if(isShowPaginator()) {
-    <div class="paginator-wrapper">
-      <app-paginator [total]="totalBooks()"></app-paginator>
-    </div>
+  <div class="paginator-wrapper">
+    <app-paginator [total]="totalBooks()"></app-paginator>
+  </div>
   }
 </div>

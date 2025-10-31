@@ -19,17 +19,17 @@ export class BookCardComponent implements OnInit {
   private dialog = inject(MatDialog);
   private route = inject(Router);
   private wishlistService = inject(WishlistService);
-  private readonly _snackBar = inject(MatSnackBar);
+  private _snackBar = inject(MatSnackBar);
   defaultThumbnail = 'default-book.png';
 
   isWishlist = signal<boolean>(false);
 
   book = input.required<BookVolumeInfo>();
   id = input.required<string>();
-  bookInfo = signal<BookVolumeInfo | null>(null);
+  bookInfo = signal<BookVolumeInfo | null>(null); //seems unused
 
   ngOnInit() {
-    this.isWishlist.set(this.route.url.includes('wishlist'));
+    this.isWishlist.set(this.route.url.includes('wishlist')); // can change to isWishlist=compute(()=> this.route.url.includes('wishlist')) double check if route.url is a signal
   }
 
   openDialog() {
@@ -42,6 +42,6 @@ export class BookCardComponent implements OnInit {
 
   removeBook() {
     this.wishlistService.removeBookFromWishlist(this.book());
-    this._snackBar.open(BOOK_REMOVED, '', { duration: 3000 });
+    this._snackBar.open(BOOK_REMOVED, '', { duration: 3000 }); // consider moving snackbar to wishlist service - truly up to you
   }
 }

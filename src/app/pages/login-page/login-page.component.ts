@@ -28,18 +28,20 @@ export class LoginPageComponent {
   private readonly _snackBar = inject(MatSnackBar);
 
   readonly form = this.fb.group({
+    //  Add Vaidators.length
     username: ['', Validators.required],
   });
 
   onSubmit(): void {
     const username = this.form.value.username;
-    
+    //  IF adding tthe length validator - no need to the check
     if (this.form.valid && username) {
       this.userService.username.set(username);
       this.router.navigate(['/search']);
     } else {
-          this._snackBar.open(FORM_INVALID, '', { duration: 3000 });
-      return; 
+      this._snackBar.open(FORM_INVALID, '', { duration: 3000 });
+      // Why return?
+      return;
     }
   }
 }

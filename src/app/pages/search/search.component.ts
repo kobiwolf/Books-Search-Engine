@@ -6,7 +6,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { BooksService } from '../../core/services/books.service';
-import { BookListComponent } from "../../components/book-list/book-list.component";
+import { BookListComponent } from '../../components/book-list/book-list.component';
 import { startWith } from 'rxjs';
 
 @Component({
@@ -17,8 +17,8 @@ import { startWith } from 'rxjs';
     MatButtonModule,
     ReactiveFormsModule,
     MatIconModule,
-    BookListComponent
-],
+    BookListComponent,
+  ],
   templateUrl: './search.component.html',
   styleUrl: './search.component.css',
 })
@@ -32,7 +32,7 @@ export class SearchComponent implements OnInit {
     nonNullable: true,
   });
 
-
+  // See bookSerivce comments and update accordingly
   ngOnInit(): void {
     this.searchControl.valueChanges
       .pipe(startWith(this.searchControl.value))
@@ -40,6 +40,7 @@ export class SearchComponent implements OnInit {
         this.booksService.pageIndex.set(1);
         this.booksService.pageSize.set(10);
 
-        this.booksService.inputValueSignal.set(value)});
+        this.booksService.inputValueSignal.set(value);
+      });
   }
 }
