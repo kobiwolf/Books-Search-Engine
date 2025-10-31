@@ -5,7 +5,7 @@ import { SearchComponent } from './search.component';
 describe('SearchComponent', () => {
   let component: SearchComponent;
   let fixture: ComponentFixture<SearchComponent>;
-
+  
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [SearchComponent]

@@ -1,10 +1,13 @@
 .header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   text-align: center;
   margin-bottom: 2rem;
   font-size: 1.6rem;
   color: #6b3fa0;
   font-weight: 600;
-  width: 90%;
+  width: 100%;
 }
 
 .search-bar {

@@ -13,6 +13,9 @@ import {
 } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { MatIcon } from '@angular/material/icon';
+import { Router } from '@angular/router';
 import { BookVolumeInfo } from '../../core/models/book.models';
 import { WishlistService } from '../../core/services/wishlist.service';
 import {
@@ -20,18 +23,15 @@ import {
   BOOK_EXIST,
   WishlistActionResult,
 } from '../../pages/wishlist/wishlist-result.enum';
-import { MatSnackBar } from '@angular/material/snack-bar';
-import { MatIcon } from '@angular/material/icon';
-import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-book-dialog',
   imports: [MatDialogContent, MatCardModule, MatButtonModule, MatIcon],
   templateUrl: './book-dialog.component.html',
   styleUrl: './book-dialog.component.css',
-
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
+
 export class BookDialogComponent implements OnInit {
   private route = inject(Router);
   private readonly wishlistService = inject(WishlistService);
@@ -46,6 +46,7 @@ export class BookDialogComponent implements OnInit {
     () =>
       !!this.data.book.description && this.data.book.description.length > 200
   );
+
   readonly descriptionToShow = computed(() => {
     const description = this.data.book.description ?? '';
     if (!this.showFull() && description.length > 200) {
@@ -62,13 +63,13 @@ export class BookDialogComponent implements OnInit {
   toggleDescription() {
     this.showFull.update((v) => !v);
   }
+
   openSnackBar(message: string) {
     this._snackBar.open(message, '', { duration: 3000 });
   }
 
   addBookToWishlist() {
     const actionResult = this.wishlistService.addBookToWishlist(this.data.book);
-
     const message =
       actionResult === WishlistActionResult.Added ? BOOK_ADDED : BOOK_EXIST;
 

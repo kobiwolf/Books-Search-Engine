@@ -1,31 +1,20 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { UserService } from '../../core/services/user.service';
-import { CommonModule } from '@angular/common';
 import { MatInputModule } from '@angular/material/input';
 import { MatFormFieldModule } from '@angular/material/form-field';
-import { MatListModule } from '@angular/material/list';
-import {  MatDialogModule } from '@angular/material/dialog';
 import { MatButtonModule } from '@angular/material/button';
 import { FormControl, ReactiveFormsModule, Validators } from '@angular/forms';
-import { BooksService } from '../../core/services/books.service';
-import { startWith } from 'rxjs';
-import { MatCardModule } from '@angular/material/card';
-import { MatGridListModule } from '@angular/material/grid-list';
 import { MatIconModule } from '@angular/material/icon';
+import { BooksService } from '../../core/services/books.service';
 import { BookListComponent } from "../../components/book-list/book-list.component";
+import { startWith } from 'rxjs';
 
 @Component({
   selector: 'app-search',
   imports: [
-    CommonModule,
     MatInputModule,
-    MatGridListModule,
-    MatCardModule,
-    MatGridListModule,
     MatFormFieldModule,
-    MatListModule,
     MatButtonModule,
-    MatDialogModule,
     ReactiveFormsModule,
     MatIconModule,
     BookListComponent
